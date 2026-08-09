@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Project data (sessions, output, screenshots, DBs)
+arc_lantern/
+output/
+screenshots/
+profiles/
+*.db
+*_session.json
+2fa_*.txt
+
+# Credentials - NEVER commit real credentials
+credentials.json
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

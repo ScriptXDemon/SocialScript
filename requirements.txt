@@ -1,0 +1,10 @@
+playwright==1.49.1
+camoufox==0.4.11
+geoip2==4.7.0
+pyautogui==0.9.54
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+flask==3.0.3
+flask-cors==4.0.1
+# agent-reach capability layer (vendored) – Twitter/Reddit/YouTube/GitHub/Bilibili/XiaoHongShu
+./vendor/agent-reach

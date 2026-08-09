@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC LANTERN – Control Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>ARC LANTERN <span>Social Media Collector</span></h1>
+  <div id="health" class="pill">checking…</div>
+</header>
+
+<main>
+  <!-- Stats -->
+  <section class="stats" id="stats">
+    <div class="stat"><b id="st_total">–</b><span>Total posts</span></div>
+    <div class="stat"><b id="st_fb">–</b><span>Facebook</span></div>
+    <div class="stat"><b id="st_ig">–</b><span>Instagram</span></div>
+    <div class="stat"><b id="st_running">0</b><span>Running jobs</span></div>
+  </section>
+
+  <!-- Quick actions -->
+  <section class="card">
+    <h2>Quick Actions</h2>
+    <div class="quick-grid">
+      <button class="btn primary" data-action="scrape" data-target="https://www.facebook.com/IsraelMOD">Scrape IsraelMOD page</button>
+      <button class="btn primary" data-action="scrape" data-target="https://www.facebook.com/hashtag/tech">Top #tech posts</button>
+      <button class="btn" data-action="warm">Warm account (15 min)</button>
+      <button class="btn" data-action="login">Test login</button>
+    </div>
+  </section>
+
+  <!-- Defense profiles -->
+  <section class="card defense-card">
+    <h2>Defense Profiles <span class="muted">official Israeli defense &amp; government pages</span></h2>
+    <div class="defense-grid" id="defense-grid">
+      <div class="muted">loading…</div>
+    </div>
+  </section>
+
+  <!-- agent-reach platforms -->
+  <section class="card reach-card">
+    <h2>Agent Reach Platforms <span class="muted">Twitter · Reddit · YouTube · GitHub · Bilibili · XiaoHongShu (zero API fees)</span></h2>
+    <div id="reach-grid" class="reach-grid"><div class="muted">loading…</div></div>
+  </section>
+
+  <!-- Topic scrape -->
+  <section class="card topic-card">
+    <h2>Scrape by Topic <span class="muted">find accounts around a topic + its top hashtag posts</span></h2>
+    <form id="topic-form" class="topic-form">
+      <label>Platform
+        <select name="platform">
+          <option value="facebook" selected>Facebook</option>
+          <option value="instagram">Instagram</option>
+        </select>
+      </label>
+      <label>Topic
+        <input name="topic" required placeholder="e.g. drones, ai weapons, cyber security" value="drones">
+      </label>
+      <label>Account
+        <select name="account" id="account-select-topic">
+          <option value="default" selected>Default account</option>
+        </select>
+      </label>
+      <label>Max posts
+        <input name="max_posts" type="number" min="1" value="30">
+      </label>
+      <button type="submit" class="btn primary">Scrape topic</button>
+    </form>
+  </section>
+
+  <!-- Custom job form -->
+  <section class="card">
+    <h2>Start a Job</h2>
+    <form id="job-form">
+      <label>Platform
+        <select name="platform">
+          <option value="facebook" selected>Facebook</option>
+          <option value="instagram">Instagram</option>
+          <option value="twitter">Twitter/X</option>
+          <option value="reddit">Reddit</option>
+          <option value="youtube">YouTube</option>
+          <option value="github">GitHub</option>
+          <option value="bilibili">Bilibili</option>
+          <option value="xiaohongshu">XiaoHongShu</option>
+        </select>
+      </label>
+      <label>Mode
+        <select name="mode">
+          <option value="scrape" selected>Scrape</option>
+          <option value="topic">Topic</option>
+          <option value="warm">Warm</option>
+          <option value="login">Login</option>
+        </select>
+      </label>
+      <label>Account
+        <select name="account" id="account-select">
+          <option value="default" selected>Default account</option>
+        </select>
+      </label>
+      <label>Instance
+        <select name="instance" id="instance-select">
+          <option value="local" selected>This dashboard (8100)</option>
+        </select>
+      </label>
+      <label>Target
+        <input name="target" placeholder="URL, @username, #hashtag, or topic" value="https://www.facebook.com/IsraelMOD">
+      </label>
+      <label>Max posts
+        <input name="max_posts" type="number" min="1" value="30">
+      </label>
+      <button type="submit" class="btn primary">Start job</button>
+    </form>
+  </section>
+
+  <!-- Active job -->
+  <section class="card" id="active-card" hidden>
+    <h2>Active Job <span id="job-badge" class="badge">running</span></h2>
+    <div class="job-meta">
+      <span id="job-info"></span>
+      <button class="btn danger" id="stop-btn">Stop job</button>
+    </div>
+    <pre id="log" class="log"></pre>
+  </section>
+
+  <!-- Posts -->
+  <section class="card">
+    <h2>Captured Posts <span id="post-count" class="muted"></span></h2>
+    <div class="filters">
+      <span class="filter-label">Platform</span>
+      <button class="chip active" data-platform="">All</button>
+      <button class="chip" data-platform="facebook">Facebook</button>
+      <button class="chip" data-platform="instagram">Instagram</button>
+
+      <span class="filter-label">Source</span>
+      <button class="chip active" data-source-type="">All</button>
+      <button class="chip" data-source-type="profile">Profiles</button>
+      <button class="chip" data-source-type="group">Groups</button>
+      <button class="chip" data-source-type="hashtag">Hashtags</button>
+
+      <span class="filter-label">Account</span>
+      <select id="account-filter"><option value="">All accounts</option></select>
+
+      <span class="filter-label">View</span>
+      <button class="chip active" data-view="posts">Posts</button>
+      <button class="chip" data-view="tree">Data Per Site</button>
+      <button class="chip" data-view="sources">By Source</button>
+      <button class="chip" data-view="authors">By Author</button>
+
+      <input id="search" type="search" placeholder="Search content, author, source…">
+      <button class="btn ghost" id="refresh-posts">Refresh</button>
+    </div>
+    <div id="posts-container">
+      <table id="posts">
+        <thead><tr>
+          <th></th><th>Time</th><th>Platform</th><th>Source</th><th>Author</th>
+          <th>Content</th><th>Likes</th><th>Comments</th><th>Shot</th><th>URL</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="profile-tree" class="profile-tree" hidden></div>
+      <div id="source-list" class="source-list" hidden></div>
+    </div>
+  </section>
+
+  <!-- Output files -->
+  <section class="card">
+    <h2>Output Files</h2>
+    <ul id="files" class="files"></ul>
+  </section>
+</main>
+
+<footer>ARC LANTERN · Educational use only · Monitor your account for CAPTCHA events in the log.</footer>
+
+<!-- Post detail modal -->
+<div id="modal" class="modal-backdrop" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Post detail</h3>
+      <button class="btn ghost" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-content" id="modal-content"></div>
+      <div class="modal-shot" id="modal-shot"></div>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-media" id="modal-videos"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+      <div class="modal-profile" id="modal-profile"></div>
+      <div class="modal-comments" id="modal-comments"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}?v=3"></script>
+</body>
+</html>
