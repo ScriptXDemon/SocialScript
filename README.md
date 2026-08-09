@@ -37,7 +37,7 @@ python app.py --platform facebook --mode scrape --target "URL" --account my_fb_a
 - Manual CAPTCHA / 2FA flow (dashboard code entry + noVNC in Docker)
 - Enterprise reCAPTCHA auto-solve via capsolver (env-configured)
 - Multi-instance orchestration (master dashboard forwarding jobs to peers)
-- agent-reach platforms: Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu
+- agent-reach platforms: Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu, gnfgf"user_5BxvM9qage4SauQ77zjLxVfvJpajQtwhGAJ5Bb3a4ekbkbxRocJd4gS7KHbSHDczNbSagJdCvrRmPgcMSTrwhpmB"hfthb
 
 ## Config
 
